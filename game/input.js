@@ -1,5 +1,5 @@
 import {clamp} from './math.js';
-export const DEFAULTS={gas:'KeyW',brake:'KeyS',left:'KeyD',right:'KeyA',hand:'Space',interact:'KeyE',camera:'KeyC'};
+export const DEFAULTS={gas:'KeyW',brake:'KeyS',left:'KeyA',right:'KeyD',hand:'Space',interact:'KeyE',camera:'KeyC'};
 export const ACTIONS={gas:'Accelerate',brake:'Brake / reverse',left:'Steer left',right:'Steer right',hand:'Handbrake',interact:'Marina interaction',camera:'Camera view'};
 export const keyLabel=k=>k?.replace(/^Key|^Digit/,'').replace(/^Arrow/,'')||'—';
 export class Input{
