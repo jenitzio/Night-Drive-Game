@@ -7,8 +7,8 @@
   <meta name="description" content="Outrun the patrol in Night Drive, a 3D night-time pursuit game set in Port Meridian.">
   <meta name="color-scheme" content="dark">
   <title>Night Drive — Port Meridian</title>
-  <link rel="icon" href="/static/nightshift.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/static/style.css">
+  <link rel="icon" href="./static/nightshift.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./static/style.css">
 </head>
 <body data-view="menu">
   <canvas id="scene" aria-label="Nightshift 3D game scene"></canvas>
@@ -22,7 +22,7 @@
 
   <div id="shell">
     <header id="topbar">
-      <a class="brand" href="#" aria-label="Nightshift home"><img src="/static/nightshift.svg" alt=""><span>NIGHT<span>DRIVE</span><small>PORT MERIDIAN</small></span></a>
+      <a class="brand" href="#" aria-label="Nightshift home"><img src="./static/nightshift.svg" alt=""><span>NIGHT<span>DRIVE</span><small>PORT MERIDIAN</small></span></a>
       <div class="build"><span></span> CITY PATROL <b>01</b></div>
       <button id="mute" class="icon-button" aria-label="Toggle sound" aria-pressed="false">♫</button>
     </header>
@@ -76,6 +76,6 @@
     </div>
   </section>
   <section id="overlay" class="overlay" hidden role="dialog" aria-modal="true" aria-labelledby="dialog-title"><div class="dialog"><p class="eyebrow">PORT MERIDIAN · NIGHTSHIFT</p><h2 id="dialog-title"></h2><div id="dialog-body"></div></div></section>
-  <script type="module" src="/game/main.js"></script>
+  <script type="module" src="./game/main.js"></script>
 </body>
 </html>
