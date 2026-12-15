@@ -7,5 +7,5 @@ export class Input{
  clear(){this.keys.clear();this.edges.clear();this.padEdges.clear();}
  poll(){const p=[...(navigator.getGamepads?.()||[])].find(Boolean);this.pad=p;const next=p?.buttons.map(b=>b.pressed)||[];next.forEach((b,i)=>{if(b&&!this.previous[i])this.padEdges.add(i);});this.previous=next;}
  press(code,pad){const has=this.edges.delete(code);return this.padEdges.delete(pad)||has;}
- sample(keys){const down=(action,other)=>this.keys.has(keys[action])||this.keys.has(other),p=this.pad,axis=Math.abs(p?.axes[0]||0)>.16?p.axes[0]:0,bt=i=>p?.buttons[i]?.value||0;return {gas:Math.max(+down('gas','ArrowUp'),bt(7)),brake:Math.max(+down('brake','ArrowDown'),bt(6)),steer:clamp(axis+Number(down('right','ArrowRight'))-Number(down('left','ArrowLeft')),-1,1),hand:down('hand')||bt(0)>.5};}
+ sample(keys){const down=(action,other)=>this.keys.has(keys[action])||this.keys.has(other),p=this.pad,axis=Math.abs(p?.axes[0]||0)>.16?p.axes[0]:0,bt=i=>p?.buttons[i]?.value||0;return {gas:Math.max(+down('gas','ArrowUp'),bt(7)),brake:Math.max(+down('brake','ArrowDown'),bt(6)),steer:clamp(-axis+Number(down('left','ArrowLeft'))-Number(down('right','ArrowRight')),-1,1),hand:down('hand')||bt(0)>.5};}
 }
