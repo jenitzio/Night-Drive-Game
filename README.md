@@ -24,6 +24,29 @@ A run ends when the player is caught or the chosen vehicle is disabled. The aim 
 
 No third-party JavaScript packages are required. The 3D models, fonts and audio are served from this repository's `assets/` directory.
 
+## Restore the binary game assets
+
+The source code requires the files in the `assets/` directory too. The GLB models, OGG audio, TTF fonts and PNG textures are distributed in a separate `Night-Drive-Game-assets-only.zip` archive. Without these files, the browser returns 404 errors for model and audio requests.
+
+1. Download the asset archive.
+2. From a local clone of this repository, run:
+
+   ```bash
+   bash scripts/import-assets.sh ~/Downloads/Night-Drive-Game-assets-only.zip
+   git add assets/
+   git status --short
+   git commit -m "Add complete game assets"
+   git push origin main
+   ```
+
+The import script verifies every asset against the archive's SHA-256 manifest before copying. Once the asset files are pushed, GitHub Pages republishes the site. The game expects files such as `assets/city/building-type-g.glb` and the other matching files beneath `assets/`.
+
+## Deploy on GitHub Pages
+
+This is a static website and requires no build command. In the repository, open **Settings → Pages**, select **Deploy from a branch**, choose branch **`main`** and folder **`/(root)`**, then save. After the deployment completes, visit [https://jenitzio.github.io/Night-Drive-Game/](https://jenitzio.github.io/Night-Drive-Game/).
+
+GitHub Pages does not run PM2 and does not use port 1234; those instructions below are for self-hosting.
+
 ## Run locally on port 1234
 
 From the repository root:
