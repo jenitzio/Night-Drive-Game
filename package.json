@@ -1,0 +1,13 @@
+{
+  "name": "night-drive-game",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A WebGL 2 night-time police-pursuit driving game set in Port Meridian.",
+  "scripts": {
+    "start": "python3 -m http.server 1234 --bind 127.0.0.1",
+    "pm2:start": "pm2 start ecosystem.config.cjs",
+    "pm2:stop": "pm2 stop night-drive-game",
+    "pm2:logs": "pm2 logs night-drive-game"
+  }
+}
