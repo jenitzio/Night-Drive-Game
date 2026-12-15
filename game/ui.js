@@ -5,7 +5,7 @@ import {DEFAULTS,ACTIONS,keyLabel} from './input.js';
 export const $=id=>document.getElementById(id), fmt=t=>`${String(Math.floor(t/60)).padStart(2,'0')}:${String(Math.floor(t%60)).padStart(2,'0')}`;
 const read=(n,d)=>{try{return JSON.parse(localStorage.getItem(`nightshift:${n}`))??d;}catch{return d;}};
 export const save=(n,v)=>{try{localStorage.setItem(`nightshift:${n}`,JSON.stringify(v));}catch{ /* Unavailable in restricted browsing environments. */ }};
-export const prefs=()=>{const q=read('settings',{}),keys={...DEFAULTS,...q.keys};if(q.keys?.left==='KeyA'&&q.keys?.right==='KeyD'){keys.left='KeyD';keys.right='KeyA';}return {master:.7,music:.6,effects:.85,quality:1,scale:1,fps:60,sensitivity:1,mouse:1,muted:false,...q,keys};};
+export const prefs=()=>{const q=read('settings',{}),keys={...DEFAULTS,...q.keys},oldDefaults={...DEFAULTS,left:'KeyD',right:'KeyA'};const isOldDefault=Object.keys(oldDefaults).every(k=>(q.keys?.[k]??oldDefaults[k])===oldDefaults[k]);if(q.keys&&isOldDefault){keys.left='KeyA';keys.right='KeyD';save('settings',{...q,keys});}return {master:.7,music:.6,effects:.85,quality:1,scale:1,fps:60,sensitivity:1,mouse:1,muted:false,...q,keys};};
 export const record=()=>read('record',{time:0,score:0});
 export const selection=()=>clamp(Number(read('car',0))||0,0,CARS.length-1)|0;
 const button=(action,label,primary=false)=>`<button class="${primary?'primary':'menu-link'}" data-action="${action}">${label}<strong>↗</strong></button>`;
