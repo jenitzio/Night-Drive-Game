@@ -1,0 +1,18 @@
+import {angle,clamp,mix,dist} from './math.js';
+export const CARS=[
+ ['APEX R7','SPORTS','sedan-sports',13.8,53,22,1.75,1320,7.1,87,'An agile street coupe built for quick transitions.'],
+ ['NEBULA X','SUPERCAR','race-future',16.5,67,26,1.48,1180,7.5,72,'Low, light, and relentlessly fast on open roads.'],
+ ['VOLT RS','TRACK SPECIAL','race',15.4,62,25,1.65,1095,7.3,75,'Sharp turn-in and short braking distances.'],
+ ['METRO LX','SEDAN','sedan',10.1,46,20,1.53,1490,6.9,105,'Easy to settle when the streets get crowded.'],
+ ['OUTLAND S','SUV','suv',10.7,47,20,1.39,1810,7.8,120,'Grip and a strong chassis at the cost of agility.'],
+ ['SWITCH GT','HATCHBACK','hatchback-sports',12.6,50,24,1.88,1080,7.2,80,'Compact, lively, and happiest in tight corners.'],
+ ['RIDGELINE','UTILITY','truck-flat',10,44,18,1.34,1970,8.3,130,'Heavy and steady with exceptional off-road grip.']
+].map(([name,category,model,accel,max,brake,handling,mass,grip,hp,desc])=>({name,category,model:`cars/${model}`,accel,max,brake,handling,mass,grip,hp,desc}));
+export const POLICE={...CARS[3],model:'cars/police',max:51,accel:14,handling:1.84};
+export const BIKE={...CARS[0],model:'bike/vehicle-motorcycle',max:56,accel:16,handling:2.12,mass:300};
+export function car(spec,x,z,yaw,scale=1.60){return {spec,x,z,yaw,y:.07,vx:0,vz:0,speed:0,steer:0,roll:0,pitch:0,wheel:0,health:spec.hp,scale,radius:scale*.79,braking:false,skid:0,hitTime:0};}
+export function drive(v,input,dt,offroad=false,wet=false){const {gas,brake,steer,hand}=input,s=v.spec;let fx=Math.sin(v.yaw),fz=Math.cos(v.yaw),forward=v.vx*fx+v.vz*fz;const condition=.65+.35*v.health/s.hp;v.steer=mix(v.steer,steer,1-Math.exp(-dt*10));v.yaw+=v.steer*s.handling*condition*clamp(forward/8,-.65,1)*dt*(1-.58*clamp(Math.abs(forward)/s.max,0,1))*(hand?1.29:1);fx=Math.sin(v.yaw);fz=Math.cos(v.yaw);forward=v.vx*fx+v.vz*fz;let side=v.vx*fz-v.vz*fx;const target=(offroad?.68:1)*s.max*condition;
+ const force=gas&&forward<target?gas*s.accel*(1-.62*(Math.max(forward,0)/target)**2)*(1200/s.mass)**.25:0;const decel=(.36+Math.abs(forward)*.025+(hand?8:0)+(offroad?1.4:0));let f=forward+force*dt;if(brake)f=forward>.7?Math.max(0,f-brake*s.brake*dt):Math.max(-9,f-brake*s.accel*.45*dt);f=Math.sign(f)*Math.max(0,Math.abs(f)-decel*dt);v.skid=Math.abs(side)*(hand?1.7:1);side*=Math.exp(-dt*s.grip*(hand?.19:1)*(wet?.73:1));v.vx=fx*f+fz*side;v.vz=fz*f-fx*side;v.speed=f;v.wheel+=f*dt/(v.scale*.3);v.roll=mix(v.roll,-v.steer*clamp(f/33,-1,1)*.10,dt*7);v.pitch=mix(v.pitch,brake*.061-gas*.037,dt*7);v.braking=Boolean(brake||hand);v.hitTime=Math.max(0,v.hitTime-dt);}
+export function move(v,dt,blocked,onHit){const speed=Math.hypot(v.vx,v.vz);let hit=false;const x=v.x+v.vx*dt,z=v.z+v.vz*dt;if(!blocked(x,v.z,v.radius))v.x=x;else{v.vx*=-.30;hit=true;}if(!blocked(v.x,z,v.radius))v.z=z;else{v.vz*=-.30;hit=true;}if(hit&&speed>3.5&&!v.hitTime){v.health=Math.max(0,v.health-speed*.31);v.hitTime=.48;onHit?.(speed);}return hit;}
+export function bump(a,b,dt,onHit){let d=dist(a,b);const r=a.radius+b.radius;if(d>=r||d<.001)return false;const x=(b.x-a.x)/d,z=(b.z-a.z)/d,vel=(a.vx-b.vx)*x+(a.vz-b.vz)*z,impact=Math.max(0,vel);a.vx-=x*(impact*.74+2*dt);a.vz-=z*(impact*.74+2*dt);b.vx+=x*(impact*.43+2*dt);b.vz+=z*(impact*.43+2*dt);if(impact>4&&!a.hitTime){a.health=Math.max(0,a.health-impact*.50);a.hitTime=.40;onHit?.(impact);}return true;}
+export function follow(v,target,speed){const e=angle(Math.atan2(target.x-v.x,target.z-v.z)-v.yaw),ideal=speed*Math.max(.26,1-Math.abs(e)*.47);return {gas:v.speed<ideal-1?1:.1,brake:v.speed>ideal+1?clamp((v.speed-ideal)*.18,0,1):0,steer:clamp(e*1.8,-1,1),hand:false};}
