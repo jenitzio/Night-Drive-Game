@@ -18,10 +18,25 @@ A run ends when the player is caught or the chosen vehicle is disabled. The aim 
 ## Requirements
 
 - A modern desktop browser with **WebGL 2** enabled.
-- Python 3 for the simple static web server.
-- Optional: Node.js and PM2 if you want the server managed as a background process.
+- Python 3 only for the optional local server.
+- Optional: Node.js and PM2 only if you want the local server managed as a background process.
+- **GitHub Pages needs no runtime, build tool, package install, or server process.**
 
 No third-party JavaScript packages are required. The 3D models, fonts and audio are served from this repository's `assets/` directory.
+
+## Deploy on GitHub Pages
+
+This repository is a static website and is ready for GitHub Pages. There is no build command: Pages serves the files directly. The URLs in the HTML, CSS, and JavaScript are relative to the repository, so the game also works at GitHub's project-site subpath.
+
+1. Push the complete repository, including the binary files in `assets/` (GLB models, OGG audio, font files and textures), to the `main` branch.
+2. Open **Settings → Pages** in the repository.
+3. Under **Build and deployment**, choose **Deploy from a branch**.
+4. Select branch **`main`** and folder **`/(root)`**, then click **Save**.
+5. Open [https://jenitzio.github.io/Night-Drive-Game/](https://jenitzio.github.io/Night-Drive-Game/) after the Pages deployment finishes.
+
+The root `.nojekyll` file tells GitHub Pages to publish the files as-is without running Jekyll. Future pushes to `main` update the site automatically.
+
+GitHub Pages does not run the PM2 ecosystem configuration and does not expose port 1234. The PM2 and Python instructions below are for self-hosting only.
 
 ## Run locally on port 1234
 
@@ -81,8 +96,8 @@ Default keyboard controls:
 | --- | --- |
 | Accelerate | `W` or `↑` |
 | Brake / reverse | `S` or `↓` |
-| Steer left | `D` or `←` |
-| Steer right | `A` or `→` |
+| Steer left | `A` or `←` |
+| Steer right | `D` or `→` |
 | Handbrake | `Space` |
 | Marina interaction | `E` |
 | Camera mode | `C` |
@@ -114,6 +129,6 @@ See [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) for asset/font attribution 
 ## Troubleshooting
 
 - **WebGL 2 unavailable:** enable browser hardware acceleration and update your graphics drivers. The game requires a WebGL 2 context.
-- **A blank or incomplete scene:** make sure the server is running from the repository root so `/assets/` and `/game/` resolve correctly.
+- **A blank or incomplete scene:** make sure the complete `assets/`, `game/` and `static/` folders were uploaded and that you are serving the repository root.
 - **Port 1234 is already in use:** stop the other service or choose another port in `ecosystem.config.cjs` (and use the same port in the direct Python command).
 - **No audio at first:** browsers generally require a user interaction before audio playback can start. Press a game button or unmute after the page loads.
