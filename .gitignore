@@ -1,0 +1,32 @@
+# Secrets and local environment
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Runtime output and process-manager state
+*.log
+logs/
+.pm2/
+.pids/
+*.pid
+
+# Node / tooling output (the game itself has no npm dependencies)
+node_modules/
+.npm/
+coverage/
+dist/
+
+# Editor and operating-system files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Temporary files
+*.tmp
+*.bak
+*~
