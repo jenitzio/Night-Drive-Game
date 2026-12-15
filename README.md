@@ -24,20 +24,6 @@ A run ends when the player is caught or the chosen vehicle is disabled. The aim 
 
 No third-party JavaScript packages are required. The 3D models, fonts and audio are served from this repository's `assets/` directory.
 
-## Deploy on GitHub Pages
-
-This repository is a static website and is ready for GitHub Pages. There is no build command: Pages serves the files directly. The URLs in the HTML, CSS, and JavaScript are relative to the repository, so the game also works at GitHub's project-site subpath.
-
-1. Push the complete repository, including the binary files in `assets/` (GLB models, OGG audio, font files and textures), to the `main` branch.
-2. Open **Settings → Pages** in the repository.
-3. Under **Build and deployment**, choose **Deploy from a branch**.
-4. Select branch **`main`** and folder **`/(root)`**, then click **Save**.
-5. Open [https://jenitzio.github.io/Night-Drive-Game/](https://jenitzio.github.io/Night-Drive-Game/) after the Pages deployment finishes.
-
-The root `.nojekyll` file tells GitHub Pages to publish the files as-is without running Jekyll. Future pushes to `main` update the site automatically.
-
-GitHub Pages does not run the PM2 ecosystem configuration and does not expose port 1234. The PM2 and Python instructions below are for self-hosting only.
-
 ## Run locally on port 1234
 
 From the repository root:
